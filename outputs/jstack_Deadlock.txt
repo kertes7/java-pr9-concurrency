@@ -1,0 +1,148 @@
+﻿2026-11-27 21:36:11
+Full thread dump OpenJDK 64-Bit Server VM (21.0.5+11-LTS mixed mode, sharing):
+
+Threads class SMR info:
+_java_thread_list=0x00000219e1587000, length=13, elements={
+0x00000219bfaab990, 0x00000219e13245d0, 0x00000219e1325220, 0x00000219e132aab0,
+0x00000219e132e230, 0x00000219e132f9a0, 0x00000219e1331110, 0x00000219e1332ce0,
+0x00000219e13345c0, 0x00000219e15d3610, 0x00000219e15f7fa0, 0x00000219e1605420,
+0x00000219e1605a80
+}
+
+"main" #1 [26928] prio=5 os_prio=0 cpu=46.88ms elapsed=3.49s tid=0x00000219bfaab990 nid=26928 in Object.wait()  [0x000000e64e1ff000]
+   java.lang.Thread.State: WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@21.0.5/Native Method)
+	- waiting on <0x00000007157e9400> (a java.lang.Thread)
+	at java.lang.Object.wait(java.base@21.0.5/Object.java:366)
+	at java.lang.Thread.join(java.base@21.0.5/Thread.java:2079)
+	- locked <0x00000007157e9400> (a java.lang.Thread)
+	at java.lang.Thread.join(java.base@21.0.5/Thread.java:2155)
+	at ua.duikt.pr9.Deadlock.main(Deadlock.java:42)
+
+"Reference Handler" #9 [25344] daemon prio=10 os_prio=2 cpu=0.00ms elapsed=3.47s tid=0x00000219e13245d0 nid=25344 waiting on condition  [0x000000e64e9ff000]
+   java.lang.Thread.State: RUNNABLE
+	at java.lang.ref.Reference.waitForReferencePendingList(java.base@21.0.5/Native Method)
+	at java.lang.ref.Reference.processPendingReferences(java.base@21.0.5/Reference.java:246)
+	at java.lang.ref.Reference$ReferenceHandler.run(java.base@21.0.5/Reference.java:208)
+
+"Finalizer" #10 [17712] daemon prio=8 os_prio=1 cpu=0.00ms elapsed=3.47s tid=0x00000219e1325220 nid=17712 in Object.wait()  [0x000000e64eaff000]
+   java.lang.Thread.State: WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@21.0.5/Native Method)
+	- waiting on <0x000000071560c2e8> (a java.lang.ref.NativeReferenceQueue$Lock)
+	at java.lang.Object.wait(java.base@21.0.5/Object.java:366)
+	at java.lang.Object.wait(java.base@21.0.5/Object.java:339)
+	at java.lang.ref.NativeReferenceQueue.await(java.base@21.0.5/NativeReferenceQueue.java:48)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@21.0.5/ReferenceQueue.java:158)
+	at java.lang.ref.NativeReferenceQueue.remove(java.base@21.0.5/NativeReferenceQueue.java:89)
+	- locked <0x000000071560c2e8> (a java.lang.ref.NativeReferenceQueue$Lock)
+	at java.lang.ref.Finalizer$FinalizerThread.run(java.base@21.0.5/Finalizer.java:173)
+
+"Signal Dispatcher" #11 [28204] daemon prio=9 os_prio=2 cpu=0.00ms elapsed=3.47s tid=0x00000219e132aab0 nid=28204 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Attach Listener" #12 [7584] daemon prio=5 os_prio=2 cpu=0.00ms elapsed=3.47s tid=0x00000219e132e230 nid=7584 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Service Thread" #13 [22168] daemon prio=9 os_prio=0 cpu=0.00ms elapsed=3.47s tid=0x00000219e132f9a0 nid=22168 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Monitor Deflation Thread" #14 [18364] daemon prio=9 os_prio=0 cpu=0.00ms elapsed=3.47s tid=0x00000219e1331110 nid=18364 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"C2 CompilerThread0" #15 [16532] daemon prio=9 os_prio=2 cpu=0.00ms elapsed=3.47s tid=0x00000219e1332ce0 nid=16532 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+"C1 CompilerThread0" #18 [26288] daemon prio=9 os_prio=2 cpu=0.00ms elapsed=3.47s tid=0x00000219e13345c0 nid=26288 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+"Notification Thread" #19 [8164] daemon prio=9 os_prio=0 cpu=0.00ms elapsed=3.46s tid=0x00000219e15d3610 nid=8164 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Common-Cleaner" #20 [29056] daemon prio=8 os_prio=1 cpu=15.62ms elapsed=3.46s tid=0x00000219e15f7fa0 nid=29056 waiting on condition  [0x000000e64f2fe000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.5/Native Method)
+	- parking to wait for  <0x00000007157e4ad8> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.5/LockSupport.java:269)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(java.base@21.0.5/AbstractQueuedSynchronizer.java:1852)
+	at java.lang.ref.ReferenceQueue.await(java.base@21.0.5/ReferenceQueue.java:71)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@21.0.5/ReferenceQueue.java:143)
+	at java.lang.ref.ReferenceQueue.remove(java.base@21.0.5/ReferenceQueue.java:218)
+	at jdk.internal.ref.CleanerImpl.run(java.base@21.0.5/CleanerImpl.java:140)
+	at java.lang.Thread.runWith(java.base@21.0.5/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.5/Thread.java:1583)
+	at jdk.internal.misc.InnocuousThread.run(java.base@21.0.5/InnocuousThread.java:186)
+
+"Thread-0" #21 [21476] prio=5 os_prio=0 cpu=0.00ms elapsed=3.45s tid=0x00000219e1605420 nid=21476 waiting for monitor entry  [0x000000e64f3fe000]
+   java.lang.Thread.State: BLOCKED (on object monitor)
+	at ua.duikt.pr9.Deadlock.transfer(Deadlock.java:15)
+	- waiting to lock <0x00000007157e9348> (a ua.duikt.pr9.Playlist)
+	- locked <0x00000007157e9330> (a ua.duikt.pr9.Playlist)
+	at ua.duikt.pr9.Deadlock.run(Deadlock.java:49)
+	at ua.duikt.pr9.Deadlock.lambda$main$0(Deadlock.java:38)
+	at ua.duikt.pr9.Deadlock$$Lambda/0x00000219e3000bf0.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@21.0.5/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.5/Thread.java:1583)
+
+"Thread-1" #22 [11812] prio=5 os_prio=0 cpu=0.00ms elapsed=3.45s tid=0x00000219e1605a80 nid=11812 waiting for monitor entry  [0x000000e64f4ff000]
+   java.lang.Thread.State: BLOCKED (on object monitor)
+	at ua.duikt.pr9.Deadlock.transfer(Deadlock.java:15)
+	- waiting to lock <0x00000007157e9330> (a ua.duikt.pr9.Playlist)
+	- locked <0x00000007157e9348> (a ua.duikt.pr9.Playlist)
+	at ua.duikt.pr9.Deadlock.run(Deadlock.java:49)
+	at ua.duikt.pr9.Deadlock.lambda$main$1(Deadlock.java:39)
+	at ua.duikt.pr9.Deadlock$$Lambda/0x00000219e3001c00.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@21.0.5/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.5/Thread.java:1583)
+
+"VM Thread" os_prio=2 cpu=0.00ms elapsed=3.48s tid=0x00000219bf9bfb10 nid=3292 runnable  
+
+"VM Periodic Task Thread" os_prio=2 cpu=0.00ms elapsed=3.48s tid=0x00000219e12edc60 nid=17004 waiting on condition  
+
+"G1 Service" os_prio=2 cpu=0.00ms elapsed=3.49s tid=0x00000219e11c1ef0 nid=28480 runnable  
+
+"G1 Refine#0" os_prio=2 cpu=0.00ms elapsed=3.49s tid=0x00000219e11c05d0 nid=6736 runnable  
+
+"G1 Main Marker" os_prio=2 cpu=0.00ms elapsed=3.49s tid=0x00000219c1c74e90 nid=5348 runnable  
+
+"G1 Conc#0" os_prio=2 cpu=0.00ms elapsed=3.49s tid=0x00000219bf9be8f0 nid=26152 runnable  
+
+"GC Thread#0" os_prio=2 cpu=0.00ms elapsed=3.49s tid=0x00000219bf9bf770 nid=23440 runnable  
+
+JNI global refs: 6, weak refs: 0
+
+
+Found one Java-level deadlock:
+=============================
+"Thread-0":
+  waiting to lock monitor 0x00000219e15eb640 (object 0x00000007157e9348, a ua.duikt.pr9.Playlist),
+  which is held by "Thread-1"
+
+"Thread-1":
+  waiting to lock monitor 0x00000219e15eb100 (object 0x00000007157e9330, a ua.duikt.pr9.Playlist),
+  which is held by "Thread-0"
+
+Java stack information for the threads listed above:
+===================================================
+"Thread-0":
+	at ua.duikt.pr9.Deadlock.transfer(Deadlock.java:15)
+	- waiting to lock <0x00000007157e9348> (a ua.duikt.pr9.Playlist)
+	- locked <0x00000007157e9330> (a ua.duikt.pr9.Playlist)
+	at ua.duikt.pr9.Deadlock.run(Deadlock.java:49)
+	at ua.duikt.pr9.Deadlock.lambda$main$0(Deadlock.java:38)
+	at ua.duikt.pr9.Deadlock$$Lambda/0x00000219e3000bf0.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@21.0.5/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.5/Thread.java:1583)
+"Thread-1":
+	at ua.duikt.pr9.Deadlock.transfer(Deadlock.java:15)
+	- waiting to lock <0x00000007157e9330> (a ua.duikt.pr9.Playlist)
+	- locked <0x00000007157e9348> (a ua.duikt.pr9.Playlist)
+	at ua.duikt.pr9.Deadlock.run(Deadlock.java:49)
+	at ua.duikt.pr9.Deadlock.lambda$main$1(Deadlock.java:39)
+	at ua.duikt.pr9.Deadlock$$Lambda/0x00000219e3001c00.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@21.0.5/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.5/Thread.java:1583)
+
+Found 1 deadlock.
+
